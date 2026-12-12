@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Memory manager",
+    "description": "Inspect and adjust dsh-native-memory workspace memories: grouped by workspace and kind, with full text, edit, archive, restore, permanent delete, timestamps and workspace Git state."
+  }
+}

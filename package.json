@@ -1,0 +1,58 @@
+{
+  "name": "dsh-native-memory-ui",
+  "version": "1.0.0",
+  "description": "Visual memory manager for dsh-native-memory: workspaces, kinds, full text, edit, archive, restore, permanent delete, and workspace Git status in the DSH Web sidebar.",
+  "type": "module",
+  "icon": "icon.svg",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "memory",
+    "web-ui"
+  ],
+  "author": "JSH-BITSAE",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JSH-BITSAE/dsh-native-memory-ui.git"
+  },
+  "homepage": "https://github.com/JSH-BITSAE/dsh-native-memory-ui#readme",
+  "bugs": {
+    "url": "https://github.com/JSH-BITSAE/dsh-native-memory-ui/issues"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.3"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  }
+}

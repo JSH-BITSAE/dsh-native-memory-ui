@@ -1,0 +1,23 @@
+# dsh-native-memory-ui bundle patch.
+#
+# Inserts ONE host-plane row. That row owns:
+#   - the two authenticated same-origin routes the browser half calls
+#     (inventory + one action endpoint),
+#   - read/write access to the ALREADY-OPEN `dsh_memory` storage domain via
+#     `ctx.storageDomain.get('dsh_memory')` (never `open()`: opening a second
+#     handle would poison dsh-native-memory's lazy open with `already-open`),
+#   - read-only workspace Git facts for the page headers.
+#
+# The bundle is deliberately separate from dsh-native-memory: it depends only on
+# the storage domain's public `get()` lookup, declares no dependency on the
+# memory package's files, and can be switched off independently. Updating or
+# reinstalling dsh-native-memory therefore never touches this package.
+#
+# Disable: switch this bundle off in Plugins, or add `- id: dsh-native-memory-ui
+# disabled: true` to the profile's cordis.patch.yml.
+- insert:
+    - id: dsh-native-memory-ui
+      name: 'dsh-native-memory-ui'
+      config:
+        gitCacheTtlMs: 60000
+        gitTimeoutMs: 6000
