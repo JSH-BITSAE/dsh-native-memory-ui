@@ -122,7 +122,7 @@ function makeConfig() {
 }
 
 function postBody(payload) {
-  return new Request('http://localhost/api/dsh-native-memory-ui/action', {
+  return new Request('http://localhost/api/native-memory-ui/action', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(payload),
@@ -134,9 +134,9 @@ test('inventory reads the already-open domain through get() and reports workspac
   const registry = { list: () => [{ id: 'w1', path: 'C:\\work\\demo', title: 'Demo', createdAt: '2026-01-01' }] }
   const { ctx, routes, facility } = makeContext({ domain, registry })
   apply(ctx, makeConfig())
-  const route = routes.get('GET /api/dsh-native-memory-ui/inventory')
+  const route = routes.get('GET /api/native-memory-ui/inventory')
   assert.ok(route)
-  const response = await route.fetch(new Request('http://localhost/api/dsh-native-memory-ui/inventory'))
+  const response = await route.fetch(new Request('http://localhost/api/native-memory-ui/inventory'))
   const body = await response.json()
   assert.equal(response.status, 200)
   assert.equal(body.ok, true)
@@ -162,7 +162,7 @@ test('fact edit, archive, unarchive and permanent delete follow the state guards
   const registry = { list: () => [{ id: 'w1', path: 'C:\\work\\demo', title: 'Demo', createdAt: '2026-01-01' }] }
   const { ctx, routes } = makeContext({ domain, registry })
   apply(ctx, makeConfig())
-  const route = routes.get('POST /api/dsh-native-memory-ui/action')
+  const route = routes.get('POST /api/native-memory-ui/action')
 
   let response = await route.fetch(postBody({ action: 'fact.edit', id: 'f1', text: 'edited text', kind: 'decision', tags: ['beta'] }))
   let body = await response.json()
@@ -197,7 +197,7 @@ test('fact edit enforces the memory plugin text cap', async () => {
   const domain = makeDomain()
   const { ctx, routes } = makeContext({ domain, memoryConfig: { maxFactChars: 50 } })
   apply(ctx, makeConfig())
-  const route = routes.get('POST /api/dsh-native-memory-ui/action')
+  const route = routes.get('POST /api/native-memory-ui/action')
   const response = await route.fetch(postBody({ action: 'fact.edit', id: 'f2', text: 'x'.repeat(60) }))
   assert.equal(response.status, 409)
   const body = await response.json()
@@ -214,7 +214,7 @@ test('profile writes and archives are workspace-scoped and cap-checked', async (
     memoryConfig: { maxProfileEntries: 2, maxProfileEntryChars: 20 },
   })
   apply(ctx, makeConfig())
-  const route = routes.get('POST /api/dsh-native-memory-ui/action')
+  const route = routes.get('POST /api/native-memory-ui/action')
   const facts = domain.table('facts')
 
   let response = await route.fetch(postBody({ action: 'profile.write', workspacePath: 'C:\\work\\demo', index: 1, text: 'profile two' }))
@@ -281,8 +281,8 @@ test('workspace Git state is reported for a real repository', async () => {
     }))
     const { ctx, routes } = makeContext({ domain: undefined, registry: { list: () => [] } })
     apply(ctx, { gitExecutable: git, gitTimeoutMs: 5000, gitCacheTtlMs: 1000, maxWorkspaces: 10 })
-    const response = await routes.get('GET /api/dsh-native-memory-ui/inventory').fetch(
-      new Request('http://localhost/api/dsh-native-memory-ui/inventory'),
+    const response = await routes.get('GET /api/native-memory-ui/inventory').fetch(
+      new Request('http://localhost/api/native-memory-ui/inventory'),
     )
     const body = await response.json()
     const workspace = body.workspaces[0]
@@ -313,7 +313,7 @@ test('memory.init asks a live agent to run the read-only memory tool and opens t
   }
   const { ctx, routes } = makeContext({ domainRef: state, agents, tools })
   apply(ctx, makeConfig())
-  const actionRoute = routes.get('POST /api/dsh-native-memory-ui/action')
+  const actionRoute = routes.get('POST /api/native-memory-ui/action')
   const response = await actionRoute.fetch(postBody({ action: 'memory.init' }))
   assert.equal(response.status, 200)
   assert.equal(executed, 1)
@@ -338,8 +338,8 @@ test('actions refuse to run without a live domain and the inventory falls back t
     }))
     const { ctx, routes } = makeContext({ domain: undefined, registry: { list: () => [] } })
     apply(ctx, makeConfig())
-    const inventoryRoute = routes.get('GET /api/dsh-native-memory-ui/inventory')
-    const response = await inventoryRoute.fetch(new Request('http://localhost/api/dsh-native-memory-ui/inventory'))
+    const inventoryRoute = routes.get('GET /api/native-memory-ui/inventory')
+    const response = await inventoryRoute.fetch(new Request('http://localhost/api/native-memory-ui/inventory'))
     const body = await response.json()
     assert.equal(body.source, 'file')
     assert.equal(body.writable, false)
@@ -349,7 +349,7 @@ test('actions refuse to run without a live domain and the inventory falls back t
     assert.equal(body.workspaces[0].facts[0].text, 'from disk')
     assert.equal(body.workspaces[0].counts.active, 1)
 
-    const actionRoute = routes.get('POST /api/dsh-native-memory-ui/action')
+    const actionRoute = routes.get('POST /api/native-memory-ui/action')
     const actionResponse = await actionRoute.fetch(postBody({ action: 'fact.archive', id: 'cold' }))
     assert.equal(actionResponse.status, 409)
     assert.equal((await actionResponse.json()).code, 'MEMORY_NOT_READY')
@@ -372,7 +372,7 @@ test('a text-only edit preserves every existing tag and unknown fact fields', as
   }))
   const { ctx, routes } = makeContext({ domain })
   apply(ctx, makeConfig())
-  const route = routes.get('POST /api/dsh-native-memory-ui/action')
+  const route = routes.get('POST /api/native-memory-ui/action')
   const response = await route.fetch(postBody({ action: 'fact.edit', id: 'f3', text: 'tag heavy edited' }))
   assert.equal(response.status, 200)
   const stored = domain.table('facts').get('f3')
@@ -389,12 +389,12 @@ test('a disabled memory row is read-only and refuses writes', async () => {
     entries: [{ options: { name: 'dsh-native-memory', config: {} }, disabled: true }],
   })
   apply(ctx, makeConfig())
-  const inventory = await (await routes.get('GET /api/dsh-native-memory-ui/inventory').fetch(
-    new Request('http://localhost/api/dsh-native-memory-ui/inventory'),
+  const inventory = await (await routes.get('GET /api/native-memory-ui/inventory').fetch(
+    new Request('http://localhost/api/native-memory-ui/inventory'),
   )).json()
   assert.equal(inventory.writable, false)
   assert.equal(inventory.memory.plugin.enabled, false)
-  const response = await routes.get('POST /api/dsh-native-memory-ui/action').fetch(
+  const response = await routes.get('POST /api/native-memory-ui/action').fetch(
     postBody({ action: 'fact.archive', id: 'f1' }),
   )
   assert.equal(response.status, 409)
@@ -406,7 +406,7 @@ test('a missing record maps the real DomainError code to 404', async () => {
   const domain = makeDomain()
   const { ctx, routes } = makeContext({ domain })
   apply(ctx, makeConfig())
-  const response = await routes.get('POST /api/dsh-native-memory-ui/action').fetch(
+  const response = await routes.get('POST /api/native-memory-ui/action').fetch(
     postBody({ action: 'fact.edit', id: 'does-not-exist', text: 'x' }),
   )
   assert.equal(response.status, 404)
@@ -420,7 +420,7 @@ test('profile writes resolve a case/slash variant to the existing key and keep u
   const registry = { list: () => [{ id: 'w1', path: 'C:\\work\\demo', title: 'Demo', createdAt: '2026-01-01' }] }
   const { ctx, routes } = makeContext({ domain, registry })
   apply(ctx, makeConfig())
-  const response = await routes.get('POST /api/dsh-native-memory-ui/action').fetch(
+  const response = await routes.get('POST /api/native-memory-ui/action').fetch(
     postBody({ action: 'profile.write', workspacePath: 'C:/work/demo', index: 0, text: 'profile updated' }),
   )
   assert.equal(response.status, 200)

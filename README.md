@@ -1,4 +1,4 @@
-# dsh-native-memory-ui
+# 记忆管理（@JSH-BITSAE/dsh-native-memory-ui）
 
 > 非官方社区插件，由 JSH-BITSAE 独立开发维护，与 DeepSeek 官方无关。
 
@@ -83,8 +83,8 @@ dsh plugin --profile web add "link:<本仓库路径>"
 
 ```yaml
 - insert:
-    - id: dsh-native-memory-ui
-      name: 'dsh-native-memory-ui'
+    - id: native-memory-ui
+      name: '@JSH-BITSAE/dsh-native-memory-ui'
       config:
         gitCacheTtlMs: 60000
         gitTimeoutMs: 6000
@@ -92,14 +92,14 @@ dsh plugin --profile web add "link:<本仓库路径>"
 
 `rev` 没有业务含义，改大即可让 loader 重新加载 Host 半；Client 半改动刷新页面即可。
 
-**卸载**：`dsh plugin --profile web remove "dsh-native-memory-ui"`，再删掉 patch 里对应的 `insert` 段。
+**卸载**：`dsh plugin --profile web remove "@JSH-BITSAE/dsh-native-memory-ui"`，再删掉 patch 里对应的 `insert` 段。
 
 ## 启用 / 停用
 
 - 单独开关：Plugins 里关掉本 bundle，或 profile 的 `cordis.patch.yml` 加：
 
 ```yaml
-- id: dsh-native-memory-ui
+- id: native-memory-ui
   disabled: true
 ```
 
@@ -122,8 +122,8 @@ dsh plugin --profile web add "link:<本仓库路径>"
 
 两个路由都由 DSH connection 的 exact Fetch 路由承载，经过浏览器认证、Host/Origin 校验，只有 owner Peer 可访问；没有额外的 CORS。
 
-- `GET /api/dsh-native-memory-ui/inventory` — 工作区、记忆、常驻档案、Git 状态、插件状态的完整快照。
-- `POST /api/dsh-native-memory-ui/action` — `memory.init` / `fact.edit` / `fact.archive` / `fact.unarchive` / `fact.delete` / `profile.write` / `profile.archive` / `profile.restore`，成功后返回新的 inventory。
+- `GET /api/native-memory-ui/inventory` — 工作区、记忆、常驻档案、Git 状态、插件状态的完整快照。
+- `POST /api/native-memory-ui/action` — `memory.init` / `fact.edit` / `fact.archive` / `fact.unarchive` / `fact.delete` / `profile.write` / `profile.archive` / `profile.restore`，成功后返回新的 inventory。
 
 ## 安全与边界
 

@@ -44,7 +44,7 @@ globalThis.document = {
 }
 
 const client = await import('../client.js')
-assert.equal(registration.id, 'dsh-native-memory-ui')
+assert.equal(registration.id, '@JSH-BITSAE/dsh-native-memory-ui')
 const exports = registration.factory(specifier => {
   if (specifier === 'react') return fakeReact
   throw new Error(`unexpected client import ${specifier}`)

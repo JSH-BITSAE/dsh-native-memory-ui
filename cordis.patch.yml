@@ -1,4 +1,4 @@
-# dsh-native-memory-ui bundle patch.
+# @JSH-BITSAE/dsh-native-memory-ui bundle patch.
 #
 # Inserts ONE host-plane row. That row owns:
 #   - the two authenticated same-origin routes the browser half calls
@@ -13,11 +13,11 @@
 # memory package's files, and can be switched off independently. Updating or
 # reinstalling dsh-native-memory therefore never touches this package.
 #
-# Disable: switch this bundle off in Plugins, or add `- id: dsh-native-memory-ui
+# Disable: switch this bundle off in Plugins, or add `- id: native-memory-ui
 # disabled: true` to the profile's cordis.patch.yml.
 - insert:
-    - id: dsh-native-memory-ui
-      name: 'dsh-native-memory-ui'
+    - id: native-memory-ui
+      name: '@JSH-BITSAE/dsh-native-memory-ui'
       config:
         gitCacheTtlMs: 60000
         gitTimeoutMs: 6000

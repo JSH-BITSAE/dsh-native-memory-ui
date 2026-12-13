@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-native-memory-ui',
+  id: '@JSH-BITSAE/dsh-native-memory-ui',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -17,7 +17,7 @@ window.__ModuleLoader__.load({
     /* --------------------------------------------------------------------- */
 
     /** This package's module id; also the client-side style tag marker. */
-    const ID = 'dsh-native-memory-ui'
+    const ID = '@JSH-BITSAE/dsh-native-memory-ui'
     /** Locale namespace owned by this plugin. */
     const NS = 'nativeMemoryUi'
     /** Sidebar id and key of the memory panel (archive is an internal tab). */
@@ -25,8 +25,8 @@ window.__ModuleLoader__.load({
     /** Synthetic archived fact that carries a removed workspace-profile entry. */
     const PROFILE_ARCHIVE_TAG = 'profile-archive'
     /** Document-relative routes (the GUI may be mounted below a prefix). */
-    const ROUTE_INVENTORY = 'api/dsh-native-memory-ui/inventory'
-    const ROUTE_ACTION = 'api/dsh-native-memory-ui/action'
+    const ROUTE_INVENTORY = 'api/native-memory-ui/inventory'
+    const ROUTE_ACTION = 'api/native-memory-ui/action'
     /** How often a visible panel re-reads the inventory. */
     const POLL_MS = 30000
     /** Reuse a snapshot younger than this when a panel remounts. */

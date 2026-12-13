@@ -1,5 +1,5 @@
 {
-  "name": "dsh-native-memory-ui",
+  "name": "@JSH-BITSAE/dsh-native-memory-ui",
   "version": "1.0.0",
   "description": "Visual memory manager for dsh-native-memory: workspaces, kinds, full text, edit, archive, restore, permanent delete, and workspace Git status in the DSH Web sidebar.",
   "type": "module",

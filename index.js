@@ -1,10 +1,11 @@
 /**
  * dsh-native-memory-ui — host half.
+ * Package: @JSH-BITSAE/dsh-native-memory-ui
  *
  * Serves the browser half's two authenticated, same-origin routes:
  *
- *   GET  /api/dsh-native-memory-ui/inventory
- *   POST /api/dsh-native-memory-ui/action
+ *   GET  /api/native-memory-ui/inventory
+ *   POST /api/native-memory-ui/action
  *
  * The data belongs to `dsh-native-memory`. That plugin opens the
  * `dsh_memory` storage domain lazily and never publishes a service, so this
@@ -33,13 +34,13 @@ import { homedir } from 'node:os'
 import { basename, isAbsolute, join } from 'node:path'
 
 /** Cordis plugin name; must equal the package and loader row name. */
-export const name = 'dsh-native-memory-ui'
+export const name = '@JSH-BITSAE/dsh-native-memory-ui'
 
 /** The host route family and the connection service that carries it. */
 export const inject = ['connection']
 
-const INVENTORY_ROUTE = '/api/dsh-native-memory-ui/inventory'
-const ACTION_ROUTE = '/api/dsh-native-memory-ui/action'
+const INVENTORY_ROUTE = '/api/native-memory-ui/inventory'
+const ACTION_ROUTE = '/api/native-memory-ui/action'
 
 const DOMAIN_NAME = 'dsh_memory'
 /** Synthetic archived fact that carries a removed workspace-profile entry. */
@@ -1211,5 +1212,5 @@ export function apply(ctx, rawConfig) {
       await inventoryDispose()
       await actionDispose()
     }
-  }, 'dsh-native-memory-ui: routes')
+  }, 'native-memory-ui: routes')
 }
